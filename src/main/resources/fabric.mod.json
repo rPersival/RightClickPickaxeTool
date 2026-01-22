@@ -3,13 +3,13 @@
 	"id": "pickaxe-right-click-tool",
 	"version": "${version}",
 	"name": "pickaxe-right-click-tool",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "This is a simple mod that adds right-click functionality to pickaxes, similar to how shovels or axes work. It allows you to transform some blocks: turn stone into cobblestone, cobblestone into gravel, bricks into cracked bricks, and more.",
 	"authors": [
-		"Me!"
+		"rPersival"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/project/right-click-pickaxe-tool",
+		"sources": "https://github.com/rPersival/RightClickPickaxeTool"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/pickaxe-right-click-tool/icon.png",
@@ -30,8 +30,8 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.18.4",
-		"minecraft": "~1.21.1",
+		"fabricloader": ">=0.16.0",
+		"minecraft": ">=1.21 <1.21.4",
 		"java": ">=21",
 		"fabric-api": "*"
 	}
