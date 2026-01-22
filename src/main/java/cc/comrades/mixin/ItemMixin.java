@@ -3,11 +3,12 @@ package cc.comrades.mixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -23,7 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Map;
 
 @Mixin(Item.class)
-@SuppressWarnings("ConstantConditions")
 public abstract class ItemMixin {
 
     @Unique
@@ -41,15 +41,15 @@ public abstract class ItemMixin {
 
     @Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
     public void useOnOn(UseOnContext useOnContext, CallbackInfoReturnable<InteractionResult> cir) {
-
-        if (!((Object) this instanceof PickaxeItem)) {
-            return;
-        }
-
         Level level = useOnContext.getLevel();
         BlockPos blockPos = useOnContext.getClickedPos();
         Player player = useOnContext.getPlayer();
         BlockState targetBlock = level.getBlockState(blockPos);
+
+        ItemStack itemStack = useOnContext.getItemInHand();
+        if (!itemStack.is(ItemTags.PICKAXES)) {
+            return;
+        }
 
         if (player != null && !player.getOffhandItem().isEmpty()) {
             return;
@@ -60,7 +60,7 @@ public abstract class ItemMixin {
         if (crackedBlock != null) {
             level.playSound(player, blockPos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
 
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 level.setBlock(blockPos, crackedBlock, 11);
                 level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, crackedBlock));
                 if (player != null) {
